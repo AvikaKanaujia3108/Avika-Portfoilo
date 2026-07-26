@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avika Kanaujia | Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        :root {
+            --bg-color: #080808;
+            --second-bg-color: #131313;
+            --text-color: #ffffff;
+            --main-color: #ff2b2b; /* Radiant Red Neon Accent */
+            --main-glow: rgba(255, 43, 43, 0.4);
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Header Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 9%;
+            border-bottom: 1px solid rgba(255, 43, 43, 0.2);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            color: var(--main-color);
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 15px var(--main-glow);
+        }
+
+        .navbar {
+            display: flex;
+        }
+
+        .nav-link {
+            font-size: 1.05rem;
+            color: var(--text-color);
+            font-weight: 500;
+            margin-left: 2rem;
+            transition: 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--main-color);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--main-color);
+            bottom: -5px;
+            left: 0;
+            box-shadow: 0 0 10px var(--main-color);
+        }
+
+        /* --- Section Dynamic Views --- */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding: 8rem 9% 4rem;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .page-section.active-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heading {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .heading span {
+            color: var(--main-color);
+            text-shadow: 0 0 15px var(--main-glow);
+        }
+
+        /* --- HOME SECTION --- */
+        #home.active-section {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+        }
+
+        .home-img {
+            position: relative;
+            width: 360px;
+            height: 360px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--second-bg-color);
+            border: 2px solid var(--main-color);
+            box-shadow: 0 0 25px var(--main-glow), inset 0 0 15px var(--main-glow);
+            transition: 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .home-img:hover {
+            box-shadow: 0 0 45px var(--main-color);
+            transform: translateY(-5px);
+        }
+
+        .home-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .home-content {
+            max-width: 600px;
+        }
+
+        .home-content h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .home-content h1 span {
+            color: var(--main-color);
+            text-shadow: 0 0 10px var(--main-glow);
+        }
+
+        .home-content h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .home-content h3 span {
+            color: var(--main-color);
+        }
+
+        .home-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: 2px solid var(--main-color);
+            border-radius: 50%;
+            font-size: 1.3rem;
+            color: var(--main-color);
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--bg-color);
+            background: var(--main-color);
+            box-shadow: 0 0 20px var(--main-color);
+            transform: translateY(-5px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2.2rem;
+            background: var(--main-color);
+            border-radius: 30px;
+            box-shadow: 0 0 15px var(--main-glow);
+            font-size: 1rem;
+            color: var(--bg-color);
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            border: 2px solid var(--main-color);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--main-color);
+            box-shadow: 0 0 25px var(--main-color);
+            transform: scale(1.05);
+        }
+
+        /* --- Grid Cards Layout --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--second-bg-color);
+            border: 1px solid rgba(255, 43, 43, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            border-color: var(--main-color);
+            box-shadow: 0 0 25px var(--main-glow);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card p.sub {
+            color: var(--main-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .card p.desc {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .tag-list {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            background: rgba(255, 43, 43, 0.15);
+            border: 1px solid rgba(255, 43, 43, 0.3);
+            color: var(--main-color);
+            border-radius: 4px;
+        }
+
+        /* --- Education Timeline --- */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            border-left: 2px solid var(--main-color);
+            padding-left: 2rem;
+        }
+
+        .timeline-box {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-box::before {
+            content: '';
+            position: absolute;
+            left: calc(-2rem - 6px);
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--main-color);
+            box-shadow: 0 0 10px var(--main-color);
+        }
+
+        .timeline-box h3 {
+            font-size: 1.4rem;
+            color: var(--text-color);
+        }
+
+        .timeline-box span {
+            color: var(--main-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .timeline-box p {
+            color: #b0b0b0;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Responsive View --- */
+        @media (max-width: 991px) {
+            header { padding: 1.5rem 5%; }
+            #home.active-section {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .home-img { width: 280px; height: 280px; }
+            .home-content h1 { font-size: 3rem; }
+            .social-icons { justify-content: center; }
+            .navbar { flex-wrap: wrap; }
+            .nav-link { margin: 0.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <header>
+        <a class="logo" onclick="showSection('home')">Avika Kanaujia</a>
+        <nav class="navbar">
+            <span class="nav-link active" onclick="showSection('home', this)">Home</span>
+            <span class="nav-link" onclick="showSection('skills', this)">Skills</span>
+            <span class="nav-link" onclick="showSection('projects', this)">Projects</span>
+            <span class="nav-link" onclick="showSection('education', this)">Education</span>
+            <span class="nav-link" onclick="showSection('certificates', this)">Certificates</span>
+            <span class="nav-link" onclick="showSection('contact', this)">Contact</span>
+        </nav>
+    </header>
+
+    <!-- SECTION 1: HOME -->
+    <section class="page-section active-section" id="home">
+       
+
+        <div class="home-content">
+            <h1>Hi, It's <span>Avika Kanaujia</span></h1>
+           <h3>I'm a student & <span class="typing-text"></span></h3>
+            
+            <p>
+               Cyber Security undergraduate (B.Tech, Computer Science) with hands-on experience in network defense, threat analysis, risk management, and machine learning-based security systems. Skilled in Java, Python, JavaScript, React.js, MySQL. Built projects including a phishing/deepfake detection system and an AI-driven movie recommender. Certified in Ethical Hacking, Cyber Security Foundations, and AI for Cybersecurity.
+            </p>
+
+            <div class="social-icons">
+                <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/YOUR_LEETCODE_USERNAME" target="_blank" title="LeetCode"><i class="fa-solid fa-code"></i></a>
+                <a href="https://www.hackerrank.com/profile/YOUR_HACKERRANK_USERNAME" target="_blank" title="HackerRank"><i class="fa-brands fa-hackerrank"></i></a>
+            </div>
+
+            <button class="btn" onclick="showSection('contact')">Hire Me</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: SKILLS -->
+    <section class="page-section" id="skills">
+        <h2 class="heading">Technical <span>Skills</span></h2>
+        
+        <div class="card-grid">
+            <div class="card">
+                <h3><i class="fa-solid fa-code" style="color: var(--main-color);"></i> Languages</h3>
+                <p class="sub">Core Software Stack</p>
+                <p class="desc">Python, Java, JavaScript, </p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-shield-halved" style="color: var(--main-color);"></i> Cybersecurity</h3>
+                <p class="sub">Systems & Defense</p>
+                <p class="desc">Network Defense, Threat Analysis, Risk Management, Ethical Hacking</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-brain" style="color: var(--main-color);"></i> AI & Machine Learning</h3>
+                <p class="sub">Intelligent Threat Detection</p>
+                <p class="desc">Scikit-learn, BERT, Phishing & Deepfake Detection Models</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-layer-group" style="color: var(--main-color);"></i> Web Development</h3>
+                <p class="sub">Frontend & Systems</p>
+                <p class="desc">React.js, HTML5, CSS3, FastAPI, MySQL, GitHub</p>
+            </div>
+             <div class="card">
+                <h3><i class="fa-solid fa-database" style="color: var(--main-color);"></i> Database</h3>
+                <p class="sub">Data Management Systems</p>
+                <p class="desc">MySQL, SQL</p>
+            </div>
+             <div class="card">
+                <h3><i class="fa-solid fa-screwdriver-wrench" style="color: var(--main-color);"></i> Tools</h3>
+                <p class="sub">Development Environment</p>
+                <p class="desc">GitHub, Git, Visual Studio Code, IntelliJ IDEA</p>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-book-open" style="color: var(--main-color);"></i> Core CS</h3>
+                <p class="sub">Computer Science Fundamentals</p>
+                <p class="desc">Data Structures & Algorithms, Computer Networks, DBMS</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PROJECTS -->
+    <section class="page-section" id="projects">
+        <h2 class="heading">Featured <span>Projects</span></h2>
+        
+        <div class="card-grid">
+            <div class="card">
+                <div>
+                    <h3><i class="fa-solid fa-shield-cat" style="color: var(--main-color);"></i> AI Deepfake & Phishing System</h3>
+                    <p class="sub">March 2026 - Present</p>
+                    <p class="desc">
+                        Developing an AI-based system to detect phishing attacks and deepfake audio threats utilizing Scikit-learn machine learning models for pattern recognition, real-time analysis, and alert generation.
+                    </p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">Python</span>
+                    <span class="tag">Scikit-learn</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">Cybersecurity</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3><i class="fa-solid fa-film" style="color: var(--main-color);"></i> NostalgicNext Recommender</h3>
+                    <p class="sub">Aug 2025 - Dec 2025</p>
+                    <p class="desc">
+                        Hybrid movie recommendation system combining collaborative filtering, content filtering, and review sentiment analysis. Improved NDCG@10 by 35% with 28% higher engagement across 1,000+ test users.
+                    </p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">Python</span>
+                    <span class="tag">BERT</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Vercel</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3><i class="fa-solid fa-cart-shopping" style="color: var(--main-color);"></i> E-Commerce Platform</h3>
+                    <p class="sub">Oct 2024 - Jan 2025</p>
+                    <p class="desc">
+                        Engineered a fully responsive, mobile-first e-commerce web application featuring real-time stateful cart operations, dynamic price calculations, and modular reusable components.
+                    </p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">UI/UX</span>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <h3><i class="fa-solid fa-gamepad" style="color: var(--main-color);"></i> Neon Cyberpunk Snake</h3>
+                    <p class="sub">Aug 2025 - Oct 2025</p>
+                    <p class="desc">
+                        Interactive 2D browser game utilizing novel velocity-queueing algorithms to prevent zero-frame self-collision. Built persistent local storage for high score leaderboard, implemented CRT shader post-processing effects, and optimized touch swipe gestures for mobile control
+                    </p>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">LocalStorage</span>
+                </div>
+            </div>
+           
+        </div>
+    </section>
+
+    <!-- SECTION 4: EDUCATION -->
+    <section class="page-section" id="education">
+        <h2 class="heading">My <span>Education</span></h2>
+        
+        <div class="timeline">
+            <div class="timeline-box">
+                <h3>B.Tech in Computer Science (Cyber Security)</h3>
+                <span>2023 - 2027 | PSIT Kanpur</span>
+                <p>Pranveer Singh Institute of Technology | Score: 77.16% Aggregate</p>
+            </div>
+
+            <div class="timeline-box">
+                <h3>Class XII (Intermediate)</h3>
+                <span>2022 - 2023</span>
+                <p>Shree Sanatan Dharam Saraswati Balika Inter College | Score: 84%</p>
+            </div>
+
+            <div class="timeline-box">
+                <h3>Class X (High School)</h3>
+                <span>2020 - 2021</span>
+                <p>Shree Sanatan Dharam Saraswati Balika Inter College | Score: 90.3%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: CERTIFICATES -->
+    <section class="page-section" id="certificates">
+        <h2 class="heading">Certifications & <span>Training</span></h2>
+        
+        <div class="card-grid">
+            <div class="card">
+                <h3><i class="fa-brands fa-google" style="color: var(--main-color);"></i> Foundation of Cyber Security</h3>
+                <p class="sub">Google Professional Certificate</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-briefcase" style="color: var(--main-color);"></i> Cyber Job Simulation</h3>
+                <p class="sub">Deloitte Experience</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-user-ninja" style="color: var(--main-color);"></i> Ethical Hacking Training</h3>
+                <p class="sub">Internshala Certification</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-robot" style="color: var(--main-color);"></i> AI for Cyber Security with ChatGPT</h3>
+                <p class="sub">Udemy Certification</p>
+            </div>
+             <div class="card">
+                <h3><i class="fa-solid fa-user-ninja" style="color: var(--main-color);"></i> Web Development Training</h3>
+                <p class="sub">Internshala Certification</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT -->
+    <section class="page-section" id="contact">
+        <h2 class="heading">Contact <span>Me</span></h2>
+        
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.2rem; color: #b0b0b0; margin-bottom: 2rem;">
+                Interested in working together or hiring for cybersecurity/SDE roles/Web Developer? Feel free to reach out directly.
+            </p>
+            <a href="mailto:avikakanaujia4@gmail.com" class="btn" style="margin-bottom: 2rem;">
+                <i class="fa-solid fa-envelope"></i> Send Email
+            </a>
+
+            <div class="social-icons" style="margin-top: 2rem;">
+                <a href="https://github.com/AvikaKanaujia3108" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/avika-kanaujia-773663334/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/avikakanaujia0831/" target="_blank"><i class="fa-solid fa-code"></i></a>
+                <a href="https://www.hackerrank.com/profile/2301641720032_A" target="_blank"><i class="fa-brands fa-hackerrank"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Single Page Tab Navigation Handler
+        function showSection(sectionId, clickedElement) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active-section'));
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active-section');
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            if (clickedElement) {
+                clickedElement.classList.add('active');
+            } else {
+                navLinks.forEach(link => {
+                    if (link.getAttribute('onclick').includes(sectionId)) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Typing Effect Engine
+        const roles = ["Java Developer", "Software Engineer", "Web Developer"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.querySelector(".typing-text");
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                isDeleting = true;
+                setTimeout(type, 1500);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(type, 1000);
+        });
+    </script>
+</body>
+</html>
